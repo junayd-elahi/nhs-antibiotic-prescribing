@@ -1,3 +1,10 @@
+# NHS Antibiotic Prescribing Outlier Detection
+
+Which GP practices in England prescribe antibiotics well above the national rate, every month, for two years? A Python and DuckDB pipeline over 24 months of public NHSBSA prescribing data that tries to answer that fairly.
+
+Full write-up: [NHS Antibiotic Prescribing Outlier Detection](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+
+## Pipeline
 
 - **DuckDB** as a local analytical database: free, embedded, no server
 - Loads are idempotent: each month is deleted and reinserted, so reruns never duplicate
@@ -42,3 +49,5 @@ python -m analysis.chart
 ```
 
 Then run `analysis/persistent_outliers.sql` in DuckDB.
+
+Two follow-up checks, run the same way: `analysis/sensitivity.sql` counts persistent outliers at thresholds from 1.25 to 2.0, and `analysis/regions.sql` breaks the 1.5 outliers down by ICB (as of August 2026).
