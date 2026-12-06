@@ -49,3 +49,5 @@ python -m analysis.chart
 ```
 
 Then run `analysis/persistent_outliers.sql` in DuckDB.
+
+Two follow-up checks, run the same way: `analysis/sensitivity.sql` counts persistent outliers at thresholds from 1.25 to 2.0, and `analysis/regions.sql` breaks the 1.5 outliers down by ICB (as of August 2026).
