@@ -1,8 +1,27 @@
-# NHS Antibiotic Prescribing Outlier Detection
+# NHS antibiotic prescribing outliers in English GP practices
 
-Which GP practices in England prescribe antibiotics well above the national rate, every month, for two years? A Python and DuckDB pipeline over 24 months of public NHSBSA prescribing data that tries to answer that fairly.
+I built a Python and DuckDB pipeline to find GP practices with consistently high antibiotic prescribing rates. It joins NHSBSA prescribing records to monthly GP list sizes in SQL, then compares practices in the same month to account for seasonal changes.
 
-Full write-up: [NHS Antibiotic Prescribing Outlier Detection](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html), part of [Junayd Elahi's portfolio](https://junaydelahi.dev/).
+**40 practices exceeded 1.5 times the national practice average in all 24 months** from September 2024 to August 2026. Lowering the threshold to 1.25 raised the count to 283. Raising it to 2 left just two practices. The [sensitivity query](analysis/sensitivity.sql) shows how the choice affects the result.
+
+[Full analysis by Junayd Elahi](https://junaydelahi.dev/projects/nhs-antibiotic-prescribing.html) · [Portfolio](https://junaydelahi.dev/)
+
+## Sutterton Surgery compared with the national average
+
+![Monthly antibiotic items per 1,000 registered patients at Sutterton Surgery and the average across included GP practices in England](docs/sutterton_vs_national.png)
+
+Sutterton Surgery (C83614) was one of those 40 practices. The [comparison](transform/scores.sql) gives each eligible practice equal weight. A high rate alone cannot establish inappropriate prescribing. Patient age, deprivation and rurality could affect the comparison.
+
+After building the database, run this query in DuckDB to check each point on the chart. A ratio of 1.5 means the practice rate was 50% above that month's average.
+
+```sql
+SELECT month, items_per_1000, month_avg, ratio
+FROM scores
+WHERE PRACTICE_CODE = 'C83614'
+ORDER BY month;
+```
+
+[Chart script](analysis/chart.py) · [Outlier query for all practices](analysis/persistent_outliers.sql)
 
 ## Pipeline
 
